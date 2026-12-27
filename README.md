@@ -10,7 +10,7 @@
 
 把下面这段话发给能操作 GitHub 的 AI：
 
-> 请读取 ShineLabTech/chanjet-inventory-training 的 README 和 AGENTS.md。通过仓库里的 inventory-query.yml 工作流，查询分类 0602 的前 10 条存货编码，显示编码、名称和状态。为本次查询生成唯一 query_id，等待对应运行完成后读取结果；给我运行链接和查询时间。如果失败，请告诉我实际原因。
+> 请读取 ShineLabTech/chanjet-inventory-training 的 README 和 AGENTS.md。通过仓库里的 inventory-query.yml 工作流，查询分类 0602 的前 10 条物料，显示物料 ID、编码、名称、分类和状态。为本次查询生成唯一 query_id，等待对应运行完成后读取结果；给我运行链接、查询时间和总匹配数。如果失败，请告诉我实际原因。
 
 需要你的 GitHub 账号有本仓库 **Write** 或更高权限，并且 AI 已能通过 GitHub CLI 或相应工具使用该账号。管理员会单独授予培训成员权限；加入组织不一定自动获得仓库访问权。
 
@@ -21,7 +21,7 @@
 ### AI 使用 GitHub CLI 的例子
 
 ```bash
-gh workflow run inventory-query.yml --repo ShineLabTech/chanjet-inventory-training --ref main -f classes=0602 -f keyword=外箱 -f limit=10 -f query_id=classroom-unique-id
+gh workflow run inventory-query.yml --repo ShineLabTech/chanjet-inventory-training --ref main -f classes=0602 -f limit=10 -f query_id=classroom-unique-id
 gh run list --repo ShineLabTech/chanjet-inventory-training --workflow inventory-query.yml --limit 20 --json databaseId,displayTitle,status,conclusion,url
 ```
 
@@ -53,7 +53,7 @@ npm run query -- --classes 0101,0102 --keyword 粉 --limit 20
 npm run query -- --classes 0602 --keyword 001 --json
 ```
 
-`--keyword` 同时匹配编码和名称。`--limit` 限制展示条数，范围为 1 到 100；公司 API 会先完整查询选定分类，再由客户端筛选。编码始终按文本处理，保留前导零。没有 Key 时程序会明确提示，不会用样例冒充实时结果。
+`--keyword` 同时匹配编码和名称。`--limit` 限制展示条数，范围为 1 到 100；公司 API 会先完整查询选定分类，再由客户端筛选。每条结果包含物料 ID（`id`）、编码（`code`）、名称（`name`）、分类（`class_code`）和状态（`status`）。物料 ID 来自畅捷通，编码始终按文本处理，保留前导零。没有 Key 时程序会明确提示，不会用样例冒充实时结果。
 
 ## 可以查哪些分类
 
