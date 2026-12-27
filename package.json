@@ -6,6 +6,7 @@
   "description": "食验室新人培训：让 AI 运行代码，只读查询畅捷通存货编码。",
   "engines": { "node": ">=22.9.0" },
   "scripts": {
+    "training": "node src/training.mjs",
     "query": "node --env-file-if-exists=.env src/inventory-cli.mjs",
     "test": "node --test",
     "check": "node --check src/company-chanjet.mjs && node --check src/inventory-cli.mjs"
