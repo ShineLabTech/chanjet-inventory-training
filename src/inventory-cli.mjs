@@ -33,6 +33,7 @@ export function selectInventory(payload, options) {
     matched_count: matched.length,
     shown_count: Math.min(matched.length, options.limit),
     items: matched.slice(0, options.limit).map(row => ({
+      id: row.id,
       code: row.code,
       name: row.name,
       class_code: row.inventory_class_code,
@@ -52,8 +53,8 @@ function cell(value) {
 export function renderResult(result) {
   const header = `实时查询 ${result.queried_at}\n分类 ${result.classes.join(',')}；源端 ${result.source_count} 条；匹配 ${result.matched_count} 条；展示 ${result.shown_count} 条\n请求编号：${result.request_id || '未提供'}`;
   if (!result.items.length) return `${header}\n没有匹配的存货。`;
-  const rows = result.items.map(row => `| ${cell(row.code)} | ${cell(row.name)} | ${cell(row.class_code)} | ${cell(row.status)} |`);
-  return `${header}\n\n| 存货编码 | 名称 | 分类 | 状态 |\n|---|---|---|---|\n${rows.join('\n')}`;
+  const rows = result.items.map(row => `| ${cell(row.id)} | ${cell(row.code)} | ${cell(row.name)} | ${cell(row.class_code)} | ${cell(row.status)} |`);
+  return `${header}\n\n| 物料 ID | 存货编码 | 名称 | 分类 | 状态 |\n|---|---|---|---|---|\n${rows.join('\n')}`;
 }
 
 export async function main(args = process.argv.slice(2)) {
